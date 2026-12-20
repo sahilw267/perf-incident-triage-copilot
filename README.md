@@ -1,6 +1,6 @@
 # Automated Performance Regression & Incident Triage Copilot
-
-[![Author](https://img.shields.io/badge/Author-sahil267w-blue?style=for-the-badge&logo=github)](https://github.com/sahil267w)
+[![Performance CI](https://github.com/sahilw267/perf-incident-triage-copilot/actions/workflows/perf-ci.yml/badge.svg)](https://github.com/sahilw267/perf-incident-triage-copilot/actions/workflows/perf-ci.yml)
+[![Author](https://img.shields.io/badge/Author-sahilw267-blue?style=for-the-badge&logo=github)](https://github.com/sahilw267)
 [![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -142,7 +142,7 @@ Because HTTP errors stayed at **0.0%** and container memory remained flat at **6
 
 ### 1. Clone & Start the Observability Stack
 ```bash
-git clone [https://github.com/sahil267w/perf-incident-triage-copilot.git](https://github.com/sahil267w/perf-incident-triage-copilot.git)
+git clone [https://github.com/sahilw267/perf-incident-triage-copilot.git](https://github.com/sahilw267/perf-incident-triage-copilot.git)
 cd perf-incident-triage-copilot
 
 docker compose -f infra/docker-compose.yml up -d --build
@@ -216,4 +216,4 @@ Navigate to **Settings -> Secrets and variables -> Actions -> New repository sec
 
 ## Author
 
-**Sahil Wankhade** (`@sahil267w`)  
+**Sahil Wankhade** (`@sahilw267`)  
