@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+results_*.jtl
+report_*/
+jmeter.log
+.github/modernize/

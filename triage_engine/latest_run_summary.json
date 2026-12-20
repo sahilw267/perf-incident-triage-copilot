@@ -1,0 +1,48 @@
+{
+  "jtl_file": "results_degraded.jtl",
+  "slo_status": "FAILED",
+  "breaches": [
+    "p95 latency 404.0 ms exceeded SLO limit 150.0 ms",
+    "Throughput 18.36 req/s dropped below SLO limit 25.0 req/s"
+  ],
+  "baseline_metrics": {
+    "avg_ms": 13.61,
+    "p95_ms": 21.45,
+    "p99_ms": 33.49,
+    "error_rate_pct": 0.0,
+    "throughput_rps": 54.07
+  },
+  "current_metrics": {
+    "total_samples": 250,
+    "error_count": 0,
+    "error_rate_pct": 0.0,
+    "avg_ms": 382.79,
+    "p90_ms": 397.0,
+    "p95_ms": 404.0,
+    "p99_ms": 412.0,
+    "max_ms": 417.0,
+    "throughput_rps": 18.36,
+    "top_errors": {}
+  },
+  "prometheus_metrics": {
+    "api_memory_mb": 61.57,
+    "api_cpu_seconds_total": 4.23,
+    "http_requests_total": 265.0
+  },
+  "api_health": {
+    "status": "running",
+    "slow_mode": true
+  },
+  "recent_api_logs": [
+    "INFO:     172.18.0.1:58288 - \"GET /orders?customer_id=1344 HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.1:58298 - \"GET /orders?customer_id=1293 HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.1:58298 - \"GET /orders?customer_id=795 HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.4:39452 - \"GET /metrics HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.4:39452 - \"GET /metrics HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.4:39452 - \"GET /metrics HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.4:39452 - \"GET /metrics HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.4:39452 - \"GET /metrics HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.4:39452 - \"GET /metrics HTTP/1.1\" 200 OK",
+    "INFO:     172.18.0.1:42422 - \"GET /health HTTP/1.1\" 200 OK"
+  ]
+}

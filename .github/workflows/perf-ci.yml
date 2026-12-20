@@ -1,0 +1,64 @@
+name: Performance Regression & AI Triage CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  perf-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start stack (Postgres, FastAPI, Prometheus)
+        run: docker compose -f infra/docker-compose.yml up -d --build postgres api prometheus
+
+      - name: Wait for Orders API health check
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8000/health; then
+              echo "API is ready"
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Install Apache JMeter 5.6.3
+        run: |
+          wget -q https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          tar -xzf apache-jmeter-5.6.3.tgz
+
+      - name: Install Python dependencies
+        run: pip install requests
+
+      - name: Run headless JMeter load test
+        run: ./apache-jmeter-5.6.3/bin/jmeter -n -t jmeter/load_test.jmx -l results_ci.jtl -f
+
+      - name: Run telemetry collector & SLO gate
+        id: slo_gate
+        continue-on-error: true
+        run: python triage_engine/collect_and_gate.py results_ci.jtl
+
+      - name: Generate Incident Triage Brief
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python triage_engine/ai_triage.py
+
+      - name: Upload telemetry & triage report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-triage-artifacts
+          path: |
+            triage_engine/latest_run_summary.json
+            triage_engine/incident_triage_report.md
+
+      - name: Enforce SLO Gate result
+        if: steps.slo_gate.outcome == 'failure'
+        run: |
+          echo "SLO gate breached! Download perf-triage-artifacts for the triage report."
+          exit 1
