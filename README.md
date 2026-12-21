@@ -113,7 +113,7 @@ perf-incident-triage-copilot/
 
 ## Verified Experiment: Healthy Baseline vs. Simulated Regression
 
-Using `jmeter/load_test.jmx` (10 concurrent threads, 5s ramp-up, 25 loops = 250 randomized `GET /orders` requests), the pipeline was validated against both a healthy build (`SLOW_MODE=false`) and a degraded build (`SLOW_MODE=true`).
+Using `jmeter/load_test.jmx` (10 concurrent threads, 5s ramp-up, 25 loops = 250 randomized `GET /orders` requests), the pipeline was validated against both a healthy build (`SLOW_MODE=false`) and degraded build (`SLOW_MODE=true`).
 
 | Metric | Healthy Baseline | Degraded Build (`SLOW_MODE=true`) | Delta | SLO Threshold | Gate Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
